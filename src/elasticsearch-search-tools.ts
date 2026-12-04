@@ -112,7 +112,7 @@ change between Kibana versions.`,
               body
             }
           },
-          { space }
+          { space, headers: { "elastic-api-version": "1" } }
         );
 
         const result: ToolResponse = {
