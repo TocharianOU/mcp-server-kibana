@@ -113,7 +113,8 @@ describe('search_elasticsearch', () => {
     expect(calls).toEqual([{
       url: '/internal/search/es',
       data: { params: { index: 'application-logs-*', body } },
-      options: { space: 'ops' },
+      // Kibana 8.11-8.14 reject this versioned internal route without the header.
+      options: { space: 'ops', headers: { 'elastic-api-version': '1' } },
     }]);
     expect(result.isError).not.toBe(true);
     expect(result.content[0].text).toContain('ArbitraryDynamicProperty');
