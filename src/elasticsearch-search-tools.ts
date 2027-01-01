@@ -5,7 +5,7 @@ import { formatKibanaError } from "./utils/kibana-error.js";
 import { checkTokenLimit } from "./utils/token-limiter.js";
 
 export const elasticsearchSearchBodySchema = z.object({
-  size: z.coerce.number().int().min(0).max(100).optional()
+  size: z.coerce.number().int().min(0).max(100).optional().describe("Maximum number of search hits to return (0 to 100)")
 }).passthrough().refine(
   (body) => Object.keys(body).length > 0,
   "Search body must not be empty"
