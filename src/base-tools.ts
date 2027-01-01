@@ -202,10 +202,10 @@ timeout or dropped response can create a duplicate — prefer a caller-chosen
 stable id (or the vl_* tool for that object type, which documents the safe
 pattern) over letting the server auto-generate one.`,
     z.object({
-      method: z.enum(['GET', 'POST', 'PUT', 'DELETE']),
-      path: z.string(),
-      body: z.any().optional(),
-      params: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])).optional(),
+      method: z.enum(['GET', 'POST', 'PUT', 'DELETE']).describe("HTTP method for the Kibana API request"),
+      path: z.string().describe("Kibana API path starting with '/' (e.g. /api/status)"),
+      body: z.any().optional().describe("Optional JSON request payload for POST or PUT requests"),
+      params: z.object({}).catchall(z.union([z.string(), z.number(), z.boolean()])).optional().describe("Optional URL query parameters"),
       space: z.string().optional().describe("Target Kibana space (optional, defaults to configured space)"),
       break_token_rule: z.boolean().optional().default(false).describe("Set to true to bypass token limits in critical situations. Use sparingly to avoid context overflow.")
     }),
